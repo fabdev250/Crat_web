@@ -1,0 +1,17 @@
+crat-react-app/
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Section.jsx
+│   │   ├── Card.jsx
+│   │   ├── TeamCard.jsx
+│   │   └── Footer.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── vite.config.js
+└── postcss.config.js
