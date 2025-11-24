@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import TestImage from '../assets/image/Test.png';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -7,7 +8,7 @@ const Hero = () => {
   const slides = [
     {
       id: 1,
-      background: "url('https://plus.unsplash.com/premium_photo-1683195783255-931c2ffb7505?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
+      background: `url(${TestImage})`,
       title: "Smart Technology",
       highlight: "Innovation"
     },

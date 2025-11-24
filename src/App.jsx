@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import Section from './components/Section';
 import Footer from './components/Footer';
 import SplashScreen from './components/SplashScreen';
+import Chatbot from './components/Chatbot';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -26,7 +27,7 @@ function App() {
       {isLoading && (
         <SplashScreen onLoadingComplete={handleLoadingComplete} />
       )}
-      
+
       {!isLoading && (
         <>
           <Header />
@@ -35,6 +36,8 @@ function App() {
           <Footer />
         </>
       )}
+
+      <Chatbot />
     </div>
   );
 }

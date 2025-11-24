@@ -79,24 +79,14 @@ const TeamCard = ({ name, role, description, avatar, delay = 0, photo }) => {
                 src={memberPhoto}
                 alt={name}
                 className={`w-full h-full object-cover rounded-full border-4 border-white shadow-2xl transition-all duration-500 ${
-                  isHovered ? 'scale-110' : 'scale-100'
-                } ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  imageLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
                 onLoad={() => setImageLoaded(true)}
               />
-              
-              {/* Gradient Ring */}
-              <div className={`absolute inset-0 rounded-full border-4 border-transparent bg-gradient-to-r from-red-300 to-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
-                isHovered ? 'scale-110' : 'scale-100'
-              }`}></div>
             </div>
             
             {/* Status Indicator */}
             <div className="absolute bottom-2 right-2 w-4 h-4 bg-green-400 rounded-full border-2 border-white shadow-lg animate-pulse"></div>
-            
-            {/* Floating Icon Overlay */}
-            <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-red-300 to-yellow-400 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <span className="text-white text-sm">{avatar}</span>
-            </div>
           </div>
         </div>
 

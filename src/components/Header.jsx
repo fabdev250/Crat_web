@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeItem, setActiveItem] = useState(null);
+  const [activeItem, setActiveItem] = useState('home');
 
   const navItems = [
     { href: '#about', label: 'About' },
@@ -15,8 +15,34 @@ const Header = () => {
     { href: '#contact', label: 'Contact' },
   ];
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveItem('home');
+  };
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 20);
+
+      // Determine active section based on scroll position
+      const sections = navItems.map(item => item.href.substring(1)); // Remove # from href
+      const currentSection = sections.find(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 100 && rect.bottom >= 100; // 100px offset for header
+        }
+        return false;
+      });
+
+      if (currentSection) {
+        setActiveItem(currentSection);
+      } else if (scrollY < 100) {
+        setActiveItem('home');
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -39,7 +65,7 @@ const Header = () => {
         <div className="max-w-7xl mx-auto px-6 py-4 relative">
           <div className="flex items-center justify-between">
            {/* Logo */}
-<div className="flex items-center cursor-pointer group">
+<div className="flex items-center cursor-pointer group" onClick={scrollToTop}>
   <img
     src="/CRAT-Logo.png"
     alt="CRAT Logo"
@@ -65,24 +91,27 @@ const Header = () => {
                 //   border: '1px solid rgba(254, 144, 1, 0.3)'
                 // }}
               >
-                {navItems.map((item, index) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onMouseEnter={() => setActiveItem(index)}
-                    onMouseLeave={() => setActiveItem(null)}
-                    className="relative px-4 py-2 text-sm font-medium transition-colors duration-200"
-                    style={{ color: activeItem === index ? '#FE9001' : '#14328E' }}
-                  >
-                    {activeItem === index && (
-                      <span 
-                        className="absolute inset-0 rounded-full animate-pulse"
-                        style={{ background: 'linear-gradient(to right, rgba(254, 144, 1, 0.2), rgba(20, 50, 142, 0.1))' }}
-                      ></span>
-                    )}
-                    <span className="relative">{item.label}</span>
-                  </a>
-                ))}
+                {navItems.map((item, index) => {
+                  const sectionId = item.href.substring(1); // Remove # from href
+                  const isActive = activeItem === sectionId;
+
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="relative px-4 py-2 text-sm font-medium transition-colors duration-200"
+                      style={{ color: isActive ? '#FE9001' : '#14328E' }}
+                    >
+                      {isActive && (
+                        <span
+                          className="absolute inset-0 rounded-full"
+                          style={{ background: 'linear-gradient(to right, rgba(254, 144, 1, 0.2), rgba(20, 50, 142, 0.1))' }}
+                        ></span>
+                      )}
+                      <span className="relative">{item.label}</span>
+                    </a>
+                  );
+                })}
               </div>
             </nav>
 
@@ -143,21 +172,29 @@ const Header = () => {
               }}
             >
               <div className="flex flex-col space-y-1">
-                {navItems.map((item, index) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="font-medium py-3 px-4 rounded-xl transition-all duration-200 flex items-center space-x-3 hover:opacity-80"
-                    style={{ color: '#14328E' }}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <span 
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{ background: 'linear-gradient(to right, #FE9001, #14328E)' }}
-                    ></span>
-                    <span>{item.label}</span>
-                  </a>
-                ))}
+                {navItems.map((item, index) => {
+                  const sectionId = item.href.substring(1); // Remove # from href
+                  const isActive = activeItem === sectionId;
+
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="font-medium py-3 px-4 rounded-xl transition-all duration-200 flex items-center space-x-3"
+                      style={{
+                        color: isActive ? '#FE9001' : '#14328E',
+                        backgroundColor: isActive ? 'rgba(254, 144, 1, 0.1)' : 'transparent'
+                      }}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ background: isActive ? '#FE9001' : 'linear-gradient(to right, #FE9001, #14328E)' }}
+                      ></span>
+                      <span>{item.label}</span>
+                    </a>
+                  );
+                })}
                 <div 
                   className="pt-3 mt-2"
                   style={{ borderTop: '1px solid rgba(254, 144, 1, 0.3)' }}

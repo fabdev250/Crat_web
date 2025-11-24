@@ -17,28 +17,28 @@ const Card = ({ title, description, icon, photo, delay = 0, variant = 'default',
   // Variant styles
   const variants = {
     default: {
-      gradient: 'from-yellow-400/5 via-white to-green-400/5',
+      gradient: 'from-white via-white to-white',
       border: 'border-yellow-200',
       accent: 'from-yellow-400 to-green-400',
-      glow: 'hover:shadow-yellow-200/25'
+      glow: 'hover:shadow-black/30'
     },
     training: {
-      gradient: 'from-yellow-400/10 via-white to-red-300/10',
-      border: 'border-yellow-300',
-      accent: 'from-yellow-400 to-red-300',
-      glow: 'hover:shadow-yellow-300/30'
+      gradient: 'from-white via-white to-white',
+      border: 'border-transparent',
+      accent: 'from-[white] to-[white]',
+      glow: 'hover:shadow-black/30'
     },
     agri: {
-      gradient: 'from-green-400/10 via-white to-yellow-400/10',
+      gradient: 'from-white via-white to-white',
       border: 'border-green-300',
       accent: 'from-green-400 to-yellow-400',
-      glow: 'hover:shadow-green-300/30'
+      glow: 'hover:shadow-black/30'
     },
     solutions: {
-      gradient: 'from-red-300/10 via-white to-yellow-400/10',
+      gradient: 'from-white via-white to-white',
       border: 'border-red-300',
       accent: 'from-red-300 to-yellow-400',
-      glow: 'hover:shadow-red-300/25'
+      glow: 'hover:shadow-black/30'
     }
   };
 
@@ -62,15 +62,16 @@ const Card = ({ title, description, icon, photo, delay = 0, variant = 'default',
       ></div>
 
       {/* Main Card */}
-      <div 
+      <div
         className={`
-          relative bg-white/80 backdrop-blur-lg rounded-2xl 
+          relative bg-white/80 backdrop-blur-lg rounded-2xl
           border ${currentVariant.border} border-opacity-50
           transition-all duration-500 ease-out
           group-hover:bg-white/95 group-hover:backdrop-blur-xl
           ${currentVariant.glow}
           shadow-lg hover:shadow-2xl
           overflow-hidden
+          h-96 w-full
           ${isHovered ? 'scale-105 -translate-y-3' : 'scale-100 translate-y-0'}
         `}
         style={{

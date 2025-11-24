@@ -2,10 +2,12 @@ import React from 'react';
 import Card from './Card';
 import TeamCard from './TeamCard';
 import { useState } from 'react';
+import TestImage from '../assets/image/Test.png';
 
 const Section = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loadedImages, setLoadedImages] = useState(new Set());
 
   const openModal = (project) => {
     setSelectedImage(project);
@@ -17,11 +19,15 @@ const Section = () => {
     setSelectedImage(null);
   };
 
+  const handleImageLoad = (projectId) => {
+    setLoadedImages(prev => new Set([...prev, projectId]));
+  };
+
   // Gallery Data
   const galleryData = [
     {
       id: 1,
-      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://www.digi.com/getattachment/Blog/post/IoT-in-Agriculture/GettyImages-2167394255-1080x720.jpg?lang=en-US",
       title: "IoT Smart Agriculture",
       category: "Agriculture Tech",
       description: "Smart farming solutions with IoT sensors and automation",
@@ -29,7 +35,7 @@ const Section = () => {
     },
     {
       id: 2,
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://www.husson.edu/online/blog/2023/07/future-of-software-development-blog-image.jpg",
       title: "Software Development",
       category: "Web Applications",
       description: "Custom software solutions for businesses and institutions",
@@ -37,7 +43,7 @@ const Section = () => {
     },
     {
       id: 3,
-      image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://www.zilliondesigns.com/blog/wp-content/uploads/visual-identity.jpg",
       title: "Branding & Design",
       category: "Graphics Design",
       description: "Creative visual identities and marketing materials",
@@ -45,7 +51,7 @@ const Section = () => {
     },
     {
       id: 4,
-      image: "https://images.unsplash.com/photo-1581094794329-cd6d1d3d7e56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://sicweb.com/images/blog/medical-repair-tech.jpg",
       title: "Device Repair Lab",
       category: "Technical Services",
       description: "Professional electronic device maintenance and repair",
@@ -53,7 +59,7 @@ const Section = () => {
     },
     {
       id: 5,
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://www.quois.com/wp-content/uploads/2019/02/data-analytics.jpg",
       title: "Data Analytics",
       category: "Machine Learning",
       description: "Advanced data analysis and visualization solutions",
@@ -61,7 +67,7 @@ const Section = () => {
     },
     {
       id: 6,
-      image: "https://images.unsplash.com/photo-1558618666-fcd25856cd25?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://kigalismartsolutions.com/wp-content/uploads/2023/09/Your-Trusted-CCTV-Camera-Supplier-in-Kigali-Kigali-Smart-Solutions.png.webp",
       title: "Security Systems",
       category: "Facility Solutions",
       description: "CCTV and network security installations",
@@ -69,7 +75,7 @@ const Section = () => {
     },
     {
       id: 7,
-      image: "https://images.unsplash.com/photo-1596120236173-3cde47668e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: "https://risehydroponics.in/wp-content/uploads/2021/04/rise-hydroponics.jpg",
       title: "Hydroponic Farming",
       category: "Urban Agriculture",
       description: "Modern soilless farming systems implementation",
@@ -77,7 +83,7 @@ const Section = () => {
     },
     {
       id: 8,
-      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: TestImage,
       title: "Training Sessions",
       category: "Education",
       description: "Hands-on technical training and workshops",
@@ -85,7 +91,7 @@ const Section = () => {
     },
     {
       id: 9,
-      image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      image: TestImage,
       title: "Team Collaboration",
       category: "Projects",
       description: "Our team working on innovative solutions",
@@ -98,13 +104,13 @@ const Section = () => {
     {
       title: "IoT & Machine Learning",
       description: "CRAT provides hands-on training focused on real-world problem solving using Internet of Things (IoT) and Machine Learning (ML) applications.",
-      photo: "https://images.unsplash.com/photo-1591453089816-0fbb971b454c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      photo: "https://quadstore.in/wp-content/uploads/2021/06/SL1.jpg",
       icon: "🔬"
     },
     {
       title: "Digital Agri Skills",
       description: "CRAT provides innovative training programs that equip youth and farmers with practical skills in modern digital agriculture tools.",
-      photo: "https://www.nepad.org/sites/default/files/styles/521_800/public/2022-07/iStock-1305068251_0.jpg?itok=blXfantP",
+      photo: "https://www.interreg-central.eu/wp-content/uploads/2024/04/drone-eft-75HRJ8os80k-unsplash-scaled.jpg",
       icon: "🌱"
     },
     {
@@ -126,7 +132,7 @@ const Section = () => {
     {
       title: "Digital Soil pH & Moisture Meter",
       description: "Harness real-time soil data to optimize water and fertilizer usage with our smart digital meter.",
-      photo: "https://images-na.ssl-images-amazon.com/images/I/51ex+grDg5L._SL500_._AC_SL500_.jpg",
+      photo: "https://www.vantageireland.com/wp-content/uploads/2022/08/Digital-pH-Meter-1.jpg",
       icon: "📊"
     },
     {
@@ -138,7 +144,7 @@ const Section = () => {
     {
       title: "CRAT Greenhouse Solutions",
       description: "End-to-end greenhouse solutions with professional installation and IoT integration.",
-      photo: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      photo: "https://growcycle.com/images/blog/226/Modern_Greenhouse_Solutions.webp",
       icon: "🏭"
     }
   ];
@@ -148,25 +154,25 @@ const Section = () => {
     {
       title: "Software Development",
       description: "Custom software development solutions for businesses and institutions using modern technologies.",
-      photo: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      photo: "https://ocean12tech.com/wp-content/uploads/2023/11/Software-Development.jpg",
       icon: "💻"
     },
     {
       title: "Electronic Device Repair",
       description: "Professional electronic device repair services for schools, businesses, and individuals.",
-      photo: "https://images.unsplash.com/photo-1581094794329-cd6d1d3d7e56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      photo: "https://www.besttechie.com/content/images/size/w1200/wordpress/2019/08/electronics-repair.jpg",
       icon: "🔧"
     },
     {
       title: "Graphics & Branding",
       description: "Innovative graphic design, branding, and marketing visuals tailored for companies.",
-      photo: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      photo: "https://www.codtronic.com/wp-content/uploads/2022/08/graphics-design-branding.jpg",
       icon: "🎨"
     },
     {
       title: "Security & Facility Solutions",
       description: "Professional installation of CCTV systems, structured cabling, and security solutions.",
-      photo: "https://images.unsplash.com/photo-1558618666-fcd25856cd25?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      photo: "https://smartdigital.au/wp-content/uploads/2025/01/Setup-of-CCTV-Cameras.jpg",
       icon: "🔒"
     }
   ];
@@ -273,7 +279,7 @@ const Section = () => {
               Digital Agriculture Innovation Tools
             </span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {agriToolsData.map((item, index) => (
               <Card
                 key={index}
@@ -298,7 +304,7 @@ const Section = () => {
               ICT & Innovation Solutions
             </span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {solutionsData.map((item, index) => (
               <Card
                 key={index}
@@ -522,26 +528,29 @@ const Section = () => {
           {/* Gallery Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {galleryData.map((project) => (
-              <div 
+              <div
                 key={project.id}
-                className="group relative bg-[#FEFEFE] rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-105 overflow-hidden cursor-pointer"
+                className="group relative bg-[#FEFEFE] rounded-3xl shadow-lg overflow-hidden cursor-pointer"
                 onClick={() => openModal(project)}
               >
                 {/* Image Container */}
                 <div className="relative aspect-square overflow-hidden">
                   {/* Loading Skeleton */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-gray-200 to-gray-300 animate-pulse"></div>
-                  
+                  {!loadedImages.has(project.id) && (
+                    <div className="absolute inset-0 bg-gradient-to-r from-gray-200 to-gray-300"></div>
+                  )}
+
                   {/* Project Image */}
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover"
                     loading="lazy"
+                    onLoad={() => handleImageLoad(project.id)}
                   />
                   
-                  {/* Gradient Overlay - Always visible but enhanced on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent group-hover:from-black/70 group-hover:via-black/20 transition-all duration-500"></div>
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
                   
                   {/* Category Badge */}
                   <div className="absolute top-4 left-4">
@@ -551,7 +560,7 @@ const Section = () => {
                   </div>
                   
                   {/* Icon Overlay */}
-                  <div className="absolute top-4 right-4 w-12 h-12 bg-[#FEFEFE]/90 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <div className="absolute top-4 right-4 w-12 h-12 bg-[#FEFEFE]/90 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg">
                     <span className="text-xl">{project.icon}</span>
                   </div>
                   
@@ -565,8 +574,8 @@ const Section = () => {
                     </p>
                     
                     {/* View Photo Button */}
-                    <button 
-                      className="bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-white/30 border border-white/30 transition-all duration-300 transform group-hover:scale-105"
+                    <button
+                      className="bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-white/30 border border-white/30"
                       onClick={(e) => {
                         e.stopPropagation(); // Prevent triggering the parent click
                         openModal(project);
@@ -581,7 +590,7 @@ const Section = () => {
                 <div className="p-4 bg-[#FEFEFE] border-t border-gray-100">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-gray-800">{project.title}</span>
-                    <div className="w-2 h-2 bg-gradient-to-r from-[#FE9001] to-[#14328E] rounded-full animate-pulse"></div>
+                    <div className="w-2 h-2 bg-gradient-to-r from-[#FE9001] to-[#14328E] rounded-full"></div>
                   </div>
                 </div>
               </div>
@@ -590,9 +599,9 @@ const Section = () => {
 
           {/* View More Button */}
           <div className="text-center mt-12">
-            <button className="group bg-gradient-to-r from-[#FE9001] to-[#14328E] text-gray-900 px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 inline-flex items-center gap-3">
+            <button className="bg-gradient-to-r from-[#FE9001] to-[#14328E] text-gray-900 px-8 py-4 rounded-2xl font-semibold shadow-lg inline-flex items-center gap-3">
               <span>View All Projects</span>
-              <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+              <span>→</span>
             </button>
           </div>
 
@@ -606,11 +615,11 @@ const Section = () => {
                   { number: "15+", label: "Technologies Used", icon: "⚡" },
                   { number: "5+", label: "Years Excellence", icon: "⭐" }
                 ].map((stat, index) => (
-                  <div key={index} className="text-center group">
-                    <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-[#FE9001]/20 to-[#14328E]/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div key={index} className="text-center">
+                    <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-[#FE9001]/20 to-[#14328E]/20 rounded-2xl flex items-center justify-center">
                       <span className="text-2xl">{stat.icon}</span>
                     </div>
-                    <div className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-[#FE9001] to-[#14328E] bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                    <div className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-[#FE9001] to-[#14328E] bg-clip-text text-transparent">
                       {stat.number}
                     </div>
                     <div className="text-sm text-gray-600 mt-2 font-medium">
