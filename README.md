@@ -1,16 +1,64 @@
-# React + Vite
+# CR.Arcent Technology
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CRAT's website is built with React and Vite. Its Express API stores shop
+products and website submissions in MongoDB, sends email notifications, and
+provides an authenticated admin dashboard.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Install Node.js 20 or newer.
+2. Install dependencies:
 
-## React Compiler
+   ```sh
+   npm install
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Copy `.env.example` to `.env` and configure:
+   - `MONGODB_URI`: defaults to the local MongoDB database at
+     `mongodb://127.0.0.1:27017/crat`. Install and start MongoDB Community
+     Server locally before starting the API.
+   - `ADMIN_PASSWORD`: a strong password for the admin dashboard.
+   - `JWT_SECRET`: a random secret of at least 32 characters.
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM`:
+     authenticated SMTP details. For Gmail, use a Google app password.
+   - `ADMIN_EMAIL`: notification recipient (defaults to
+     `jsongclaude21@gmail.com`).
+   - `CLIENT_ORIGIN`: local site origin; for deployment, set the deployed
+     frontend origin.
+   - `TRUST_PROXY=true` only when the API host sits behind one trusted reverse
+     proxy; otherwise leave it false.
 
-## Expanding the ESLint configuration
+4. Start both the Express API and Vite:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+   ```sh
+   npm run dev
+   ```
+
+   The frontend runs at `http://localhost:5173`; the API listens on port 4000.
+   The Vite development server proxies `/api` requests to Express. The first
+   API start seeds an empty product collection with the current catalog.
+   The API requires a reachable MongoDB instance and the server settings above;
+   if it cannot connect, check the API startup error in the terminal. To run
+   only the frontend, use `npm run dev:web`.
+
+## Deployment
+
+Deploy the Vite frontend and Express API to hosting that supports Node.js.
+Configure all server environment variables from `.env.example` on the API
+host. Set `CLIENT_ORIGIN` to the frontend's exact public origin. If frontend
+and API use separate domains, set `VITE_API_URL` at frontend build time to the
+API base URL (without a trailing slash). Never put MongoDB, SMTP, admin, or JWT
+secrets in frontend variables.
+
+The API persists orders, training/internship applications, project requests,
+contact messages, and product catalog edits in MongoDB. It emails
+`ADMIN_EMAIL` for each submission and sends a confirmation to applicants who
+provide an email address. If SMTP is unavailable, the submission is still
+stored and the client is told that the admin email alert failed; the API logs
+the SMTP error.
+
+The **Admin** link in the footer authenticates against `ADMIN_PASSWORD`.
+Submissions and product management in the dashboard require a valid server
+token. On the first successful admin login, old submissions in that browser's
+local storage are imported into MongoDB and removed from local storage after
+successful migration.

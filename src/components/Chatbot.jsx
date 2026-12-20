@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { MessageCircle, X, Send, Bot } from 'lucide-react';
 
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -7,14 +8,14 @@ const Chatbot = () => {
     {
       id: 1,
       type: 'bot',
-      content: `Hello! I'm CRAT's AI assistant. I can help you learn about our services, training programs, and digital agriculture solutions.
+      content: `Hello! I'm CRAT's assistant. I can help you with our services, training, CRAT Shop, and contact info.
 
 **What can I help you with today?**
 
-- 🏢 Learn about CRAT's services
+- 🏢 Services (software, apps, networking)
+- 🧾 Digital services assistance (e.g. Irembo)
+- 🛍️ CRAT Shop stationery
 - 👨‍🎓 Training and internship programs
-- 🌱 Digital agriculture tools
-- 💻 Software development solutions
 - 📞 Contact information
 
 Just type your question below!`
@@ -111,19 +112,19 @@ End-to-end greenhouse solutions with professional installation and IoT integrati
 
     contact: {
       keywords: ['contact', 'phone', 'email', 'address', 'location', 'reach'],
-      response: `**Contact CRAT:**
+      response: `**Contact CR.Arcent Technology:**
 
-📍 **Location:** Rwanda
-📧 **Email:** info@crat.rw
-📱 **Phone:** +250 XXX XXX XXX
-🌐 **Website:** www.crat.rw
+📍 **Location:** Rubavu, Rwanda
+📧 **Email:** jsongclaude21@gmail.com
+📱 **Phone:** +250 785 599 926
+💬 **WhatsApp:** +250 785 599 926
 
 **Business Hours:**
 - Monday - Friday: 8:00 AM - 6:00 PM
 - Saturday: 9:00 AM - 4:00 PM
 - Sunday: Closed
 
-We'd love to hear from you! Reach out for consultations, partnerships, or inquiries.`
+Use the contact form on this page or WhatsApp us — we reply during business hours.`
     },
 
     about: {
@@ -205,7 +206,7 @@ What would you like to know more about?`;
     }, 1000 + Math.random() * 1000); // Random delay between 1-2 seconds
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
@@ -214,70 +215,96 @@ What would you like to know more about?`;
 
   return (
     <>
-      {/* Chatbot Toggle Button */}
+      {/* Chatbot toggle — editorial pill, no bouncing */}
       <div className="fixed bottom-6 right-6 z-50">
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="w-14 h-14 bg-blue-500 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 flex items-center justify-center text-white text-xl animate-bounce"
+          aria-label={isOpen ? 'Close chat assistant' : 'Open chat assistant'}
+          className={`flex h-14 items-center gap-2.5 rounded-full px-5 text-sm font-bold text-white shadow-xl shadow-[#102A6B]/25 transition-all duration-300 hover:-translate-y-0.5 ${
+            isOpen
+              ? 'bg-[#0b1e4f] hover:bg-[#102A6B]'
+              : 'bg-[#FF6500] hover:bg-[#d65400] shadow-[#FF6500]/30'
+          }`}
         >
-          {isOpen ? '×' : '💬'}
+          {isOpen ? (
+            <>
+              <X size={19} /> Close
+            </>
+          ) : (
+            <>
+              <MessageCircle size={19} /> Chat with CRAT
+            </>
+          )}
         </button>
       </div>
 
-      {/* Chatbot Window */}
+      {/* Chatbot window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-96 h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 z-40 flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-40 flex h-[500px] w-[calc(100vw-2rem)] max-w-96 flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-2xl shadow-[#102A6B]/20">
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#FE9001] to-[#14328E] text-white p-4 rounded-t-2xl">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                🤖
-              </div>
-              <div>
-                <h3 className="font-bold text-lg">CRAT Assistant</h3>
-                <p className="text-sm opacity-90">Ask me anything about CRAT!</p>
+          <div className="relative overflow-hidden bg-[#102A6B] px-5 py-4 text-white">
+            <div
+              className="pointer-events-none absolute -right-10 -top-14 h-36 w-36 rounded-full border-[20px] border-[#FF6500]/20"
+              aria-hidden="true"
+            />
+            <div className="relative z-10 flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#FF6500]">
+                <Bot size={20} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-display text-base font-bold tracking-[-0.01em]">
+                  CRAT Assistant
+                </h3>
+                <p className="text-xs text-slate-300">
+                  Ask me anything about CRAT!
+                </p>
               </div>
             </div>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 space-y-4 overflow-y-auto bg-slate-50/60 p-4">
             {messages.map((message) => (
               <div
                 key={message.id}
                 className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                  className={`max-w-[85%] rounded-[1.25rem] px-4 py-3 text-sm leading-6 ${
                     message.type === 'user'
-                      ? 'bg-gradient-to-r from-[#FE9001] to-[#14328E] text-white'
-                      : 'bg-gray-100 text-gray-800'
+                      ? 'rounded-br-md bg-[#102A6B] text-white'
+                      : 'rounded-bl-md border border-slate-200/80 bg-white text-slate-700 shadow-sm'
                   }`}
                 >
-                  <div className="prose prose-sm max-w-none">
-                    <ReactMarkdown
-                      components={{
-                        p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
-                        strong: ({ children }) => <strong className="font-bold">{children}</strong>,
-                        ul: ({ children }) => <ul className="list-disc list-inside mb-2 space-y-1">{children}</ul>,
-                        li: ({ children }) => <li className="text-sm">{children}</li>,
-                      }}
-                    >
-                      {message.content}
-                    </ReactMarkdown>
-                  </div>
+                  <ReactMarkdown
+                    components={{
+                      p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                      strong: ({ children }) => (
+                        <strong className={message.type === 'user' ? 'font-bold text-white' : 'font-bold text-[#102A6B]'}>
+                          {children}
+                        </strong>
+                      ),
+                      ul: ({ children }) => (
+                        <ul className="mb-2 list-inside list-disc space-y-1 last:mb-0">{children}</ul>
+                      ),
+                      li: ({ children }) => <li className="text-[13px]">{children}</li>,
+                    }}
+                  >
+                    {message.content}
+                  </ReactMarkdown>
                 </div>
               </div>
             ))}
 
-            {/* Typing Indicator */}
+            {/* Typing indicator */}
             {isTyping && (
               <div className="flex justify-start">
-                <div className="bg-gray-100 rounded-2xl px-4 py-3">
-                  <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-75"></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-150"></div>
+                <div className="rounded-[1.25rem] rounded-bl-md border border-slate-200/80 bg-white px-4 py-3 shadow-sm">
+                  <div className="flex space-x-1.5">
+                    <div className="h-2 w-2 animate-bounce rounded-full bg-[#FF6500]/70" />
+                    <div className="h-2 w-2 animate-bounce rounded-full bg-[#FF6500]/70 [animation-delay:75ms]" />
+                    <div className="h-2 w-2 animate-bounce rounded-full bg-[#FF6500]/70 [animation-delay:150ms]" />
                   </div>
                 </div>
               </div>
@@ -287,23 +314,26 @@ What would you like to know more about?`;
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-gray-200">
-            <div className="flex gap-2">
+          <div className="border-t border-slate-100 bg-white p-4">
+            <div className="flex items-center gap-2">
               <input
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
+                onKeyDown={handleKeyDown}
                 placeholder="Ask me about CRAT..."
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-[#FE9001] focus:border-transparent"
+                aria-label="Chat message"
+                className="flex-1 rounded-full border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-sm outline-none transition focus:border-[#FF6500] focus:bg-white focus:ring-4 focus:ring-[#FF6500]/10"
                 disabled={isTyping}
               />
               <button
+                type="button"
                 onClick={handleSendMessage}
                 disabled={!inputMessage.trim() || isTyping}
-                className="w-10 h-10 bg-gradient-to-r from-[#FE9001] to-[#14328E] rounded-full flex items-center justify-center text-white hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                aria-label="Send message"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FF6500] text-white shadow-lg shadow-[#FF6500]/30 transition hover:bg-[#d65400] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                ➤
+                <Send size={16} />
               </button>
             </div>
           </div>
