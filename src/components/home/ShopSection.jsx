@@ -1,59 +1,122 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Reveal from "../common/Reveal";
 import { SHOP_CATEGORIES, formatRwf } from "../../data/products";
 import { useShop } from "../../store/useShop";
-import { Search, ShoppingCart, X, Plus, Minus, ArrowUpRight } from "lucide-react";
+import { Search, ShoppingCart, X, Plus, Minus, ChevronLeft, ChevronRight } from "lucide-react";
 
 function ProductCard({ p, onDetails }) {
   const { addToCart } = useShop();
+  const slides = p.variants?.length ? p.variants : [p];
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const activeIndex = slideIndex % slides.length;
+  const activeProduct = p.variants?.length
+    ? { ...p, ...slides[activeIndex] }
+    : p;
+
+  useEffect(() => {
+    if (slides.length < 2 || paused) return undefined;
+    const timer = window.setInterval(() => {
+      setSlideIndex((current) => (current + 1) % slides.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, paused]);
+
+  const changeSlide = (direction) => {
+    setSlideIndex((current) => (current + direction + slides.length) % slides.length);
+  };
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6500]/50 hover:shadow-xl hover:shadow-[#102A6B]/[0.08]">
+    <article
+      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6500]/50 hover:shadow-xl hover:shadow-[#102A6B]/[0.08]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
+    >
       <div className="relative h-56 overflow-hidden bg-slate-50">
         <img
-          src={p.image}
-          alt={p.name}
+          key={activeProduct.id}
+          src={activeProduct.image}
+          alt={activeProduct.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full animate-editorial-fade object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute left-3 top-3 rounded-full bg-[#102A6B]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
-          {p.category}
+          {activeProduct.category}
         </span>
         <span
           className={`absolute right-3 top-3 rounded-full border px-3 py-1.5 text-[11px] font-bold backdrop-blur ${
-            p.stock > 10
+            activeProduct.stock > 10
               ? "border-green-200 bg-green-100/90 text-green-700"
               : "border-amber-200 bg-amber-100/90 text-amber-700"
           }`}
         >
-          {p.stock > 100 ? "Available" : p.stock > 10 ? "In stock" : "Low stock"}
+          {activeProduct.stock > 100 ? "Available" : activeProduct.stock > 10 ? "In stock" : "Low stock"}
         </span>
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => changeSlide(-1)}
+              aria-label="Previous printing service"
+              className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#102A6B] shadow-md transition hover:bg-white"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => changeSlide(1)}
+              aria-label="Next printing service"
+              className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#102A6B] shadow-md transition hover:bg-white"
+            >
+              <ChevronRight size={18} />
+            </button>
+            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5" role="group" aria-label="Choose a printing service">
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setSlideIndex(index)}
+                  aria-label={`Show ${slide.name}`}
+                  aria-pressed={activeIndex === index}
+                  className={`h-2.5 rounded-full transition-all ${
+                    activeIndex === index ? "w-6 bg-[#FF6500]" : "w-2.5 bg-white/90"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <button
           type="button"
-          onClick={() => onDetails(p)}
+          onClick={() => onDetails(activeProduct)}
           className="block text-left"
-          aria-label={`View details of ${p.name}`}
+          aria-label={`View details of ${activeProduct.name}`}
         >
           <h3 className="font-display font-bold tracking-[-0.01em] text-[#102A6B] transition-colors group-hover:text-[#FF6500] leading-snug">
-            {p.name}
+            {activeProduct.name}
           </h3>
-          <p className="mt-2 text-sm leading-6 text-slate-500 clamp-2">{p.description}</p>
+          <p className="mt-2 text-sm leading-6 text-slate-500 clamp-2">{activeProduct.description}</p>
         </button>
 
         <div className="mt-auto flex items-center justify-between pt-5">
           <span className="font-display text-lg font-bold tracking-[-0.02em] text-[#102A6B]">
-            {formatRwf(p.price)}
+            {formatRwf(activeProduct.price)}
           </span>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              addToCart(p, 1);
+              addToCart(activeProduct, 1);
             }}
             className="grid h-11 w-11 place-items-center rounded-full bg-[#FF6500] text-white shadow-lg shadow-[#FF6500]/30 transition hover:bg-[#d65400]"
-            aria-label={`Add ${p.name} to cart`}
+            aria-label={`Add ${activeProduct.name} to cart`}
           >
             <ShoppingCart size={17} />
           </button>
@@ -74,7 +137,16 @@ export default function ShopSection() {
     return products.filter((p) => {
       const okCat = cat === "All" || p.category === cat;
       const q = query.trim().toLowerCase();
-      const okQ = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+      const matchesVariant = p.variants?.some(
+        (variant) =>
+          variant.name.toLowerCase().includes(q) ||
+          variant.description.toLowerCase().includes(q)
+      );
+      const okQ =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        matchesVariant;
       return okCat && okQ;
     });
   }, [products, query, cat]);

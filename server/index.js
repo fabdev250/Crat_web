@@ -25,6 +25,25 @@ const categories = [
   "School supplies",
   "Printing materials",
 ];
+// Serve these static catalog entries instead of their MongoDB records.
+const staticProductOverrides = new Map(
+  PRODUCTS.filter(({ id }) => ["p01", "p16"].includes(id)).map(({ id, ...product }) => [
+    id,
+    { _id: id, ...product },
+  ])
+);
+const staticOrderProducts = new Map(
+  [...staticProductOverrides.values()].flatMap((product) => {
+    const variants = Array.isArray(product.variants) && product.variants.length
+      ? product.variants
+      : [product];
+    return variants.map((variant, index) => {
+      const id = variant.id || product._id;
+      const orderProduct = { ...product, ...variant, _id: id };
+      return [index === 0 && product.variants?.length ? product._id : id, orderProduct];
+    });
+  })
+);
 const submissionTypes = ["order", "training", "project", "message"];
 
 app.disable("x-powered-by");
@@ -67,6 +86,7 @@ function productJSON(product) {
     stock: product.stock,
     image: product.image,
     description: product.description,
+    ...(product.variants ? { variants: product.variants } : {}),
   };
 }
 
@@ -136,8 +156,15 @@ app.get("/api/health", (_req, res) => {
 
 app.get("/api/products", async (_req, res, next) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 }).lean();
-    return res.json(products.map(productJSON));
+    const products = await Product.find({
+      _id: { $nin: [...staticProductOverrides.keys()] },
+    })
+      .sort({ createdAt: -1 })
+      .lean();
+    return res.json([
+      ...products.map(productJSON),
+      ...[...staticProductOverrides.values()].map(productJSON),
+    ]);
   } catch (error) {
     return next(error);
   }
@@ -163,10 +190,16 @@ app.post("/api/submissions", submissionLimiter, async (req, res, next) => {
         return res.status(400).json({ error: "The order contains invalid product quantities." });
       }
 
+      const databaseProductIds = requestedItems
+        .map((item) => item.id)
+        .filter((id) => !staticOrderProducts.has(id));
       const foundProducts = await Product.find({
-        _id: { $in: requestedItems.map((item) => item.id) },
+        _id: { $in: databaseProductIds },
       }).lean();
       const productsById = new Map(foundProducts.map((item) => [item._id, item]));
+      for (const [id, product] of staticOrderProducts) {
+        productsById.set(id, product);
+      }
       if (requestedItems.some((item) => !productsById.has(item.id))) {
         return res.status(400).json({ error: "One or more products are no longer available. Refresh the shop and try again." });
       }

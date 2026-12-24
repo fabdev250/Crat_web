@@ -29,7 +29,7 @@ export const SERVICES = [
   {
     id: "networking",
     icon: Wifi,
-    title: "Networking & IT Infrastructure",
+    title: "IoT & Networking",
     text: "LAN/WAN setup, Wi-Fi, router and switch configuration, servers, troubleshooting and maintenance.",
     points: ["LAN / WAN / Wi-Fi", "Router & switch config", "Server setup", "Support plans"],
     cta: { label: "Request Networking Service", href: "#contact" },

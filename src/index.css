@@ -81,6 +81,35 @@ body {
   animation: editorialFadeIn 0.55s ease-out both;
 }
 
+@keyframes partnerMarqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.partner-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.partner-marquee-track {
+  animation: partnerMarqueeRight 38s linear infinite;
+}
+
+.partner-marquee:hover .partner-marquee-track,
+.partner-marquee:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Hero slideshow crossfade */
 .hero-slide-img {
   transition: opacity 0.7s ease, transform 0.9s ease;
@@ -197,76 +226,26 @@ body.overflow-hidden {
   margin: 3rem 0;
 }
 
-/* Splash animations */
-@keyframes floatParticle {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0.45;
-  }
-  50% {
-    transform: translateY(-18px) translateX(8px);
-    opacity: 0.9;
-  }
-}
-
-@keyframes glowPulse {
-  0%, 100% {
-    box-shadow: 0 0 24px rgba(255, 101, 0, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 44px rgba(255, 101, 0, 0.65);
-  }
-}
-
-@keyframes shineSweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
-}
-
-@keyframes splashFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-float {
-  animation: floatParticle 8s ease-in-out infinite;
-}
-.animate-glow {
-  animation: glowPulse 2.4s ease-in-out infinite;
-}
-.animate-shine {
-  animation: shineSweep 1.8s linear infinite;
-}
-.animate-fade-in {
-  animation: splashFadeIn 0.6s ease-out both;
-}
-
 /* Reduce motion */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .animate-editorial-fade,
-  .animate-fade-in {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
     opacity: 1;
     transform: none;
+  }
+  .partner-marquee-track {
     animation: none;
-    transition: none;
   }
   .card-hover:hover,
   .btn-primary:hover,
   .btn-navy:hover {
     transform: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
 }

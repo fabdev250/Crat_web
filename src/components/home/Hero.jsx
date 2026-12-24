@@ -8,9 +8,9 @@ import {
   Play,
   ShieldCheck,
 } from "lucide-react";
-import StudioImg from "../../assets/image/HB-STUDIO.jpeg";
-import ProImg from "../../assets/image/Crat_pro.jpeg";
-import TrainingImg from "../../assets/image/Test.png";
+import StudioImg from "../../assets/image/HB-STUDIO.webp";
+import ProImg from "../../assets/image/Crat_pro.webp";
+import TrainingImg from "../../assets/image/Test.webp";
 
 const SLIDES = [
   {
@@ -113,6 +113,8 @@ export default function Hero() {
                 src={s.image}
                 alt={s.alt}
                 loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                decoding="async"
                 aria-hidden={i !== index}
                 className={`hero-slide-img absolute inset-0 h-full w-full object-cover ${
                   i === index ? "opacity-100 scale-100" : "opacity-0 scale-105"
@@ -259,6 +261,7 @@ export default function Hero() {
                 src={item.image}
                 alt={item.alt}
                 loading={idx === 0 ? "eager" : "lazy"}
+                decoding="async"
                 aria-hidden={idx !== frameIndex}
                 className={`hero-slide-img absolute inset-0 h-full w-full object-cover ${
                   idx === frameIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"

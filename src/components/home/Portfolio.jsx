@@ -59,6 +59,7 @@ export default function Portfolio() {
                 src={p.image}
                 alt={p.title}
                 loading="lazy"
+                decoding="async"
                 className="w-full aspect-[1.18] object-cover transition duration-500 group-hover:scale-105"
               />
 

@@ -85,6 +85,8 @@ export function WhyChooseUs() {
 }
 
 export function Testimonials() {
+  if (!TESTIMONIALS.length) return null;
+
   return (
     <section className="py-16 sm:py-20 lg:py-24" aria-label="Testimonials">
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">

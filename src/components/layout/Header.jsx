@@ -53,7 +53,7 @@ export default function Header({ page, onNavigate }) {
               aria-label="CR.Arcent Technology home"
             >
               <img
-                src="/CRAT-Logo.png"
+                src="/CRAT-Logo.webp"
                 alt="CRAT logo"
                 className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />

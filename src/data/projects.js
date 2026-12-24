@@ -1,4 +1,4 @@
-import cbgProjectImage from "../assets/image/CBG-Agri-Innovation.PNG";
+import cbgProjectImage from "../assets/image/CBG-Agri-Innovation.webp";
 
 export const PROJECT_CATEGORIES = [
   "All",

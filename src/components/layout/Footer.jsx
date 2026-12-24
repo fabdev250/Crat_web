@@ -17,7 +17,7 @@ export default function Footer({ onAdmin, onNavigate }) {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <img
-                src="/CRAT-Logo.png"
+                src="/CRAT-Logo.webp"
                 alt="CRAT logo"
                 className="h-12 w-12 rounded-2xl bg-white p-1.5 object-contain"
               />

@@ -8,6 +8,9 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
+import managementSystemBanner from "../../assets/image/From Website to Management System.png";
+import mobileAppBanner from "../../assets/image/CRAT Mobile App Marketing Banner.png";
+import iotNetworkingPhoto from "../../assets/image/CBG_9.jpg (1).jpeg";
 
 function SpotRow(props) {
   const { flip, Icon, eyebrow, title, text, points, cta, image, alt } = props;
@@ -48,6 +51,7 @@ function SpotRow(props) {
             src={image}
             alt={alt}
             loading="lazy"
+            decoding="async"
             className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div
@@ -94,8 +98,8 @@ export default function TechSpotlights({ onShop }) {
             "API development & integration",
           ]}
           cta={{ label: "Request a Software Project", href: "#quote" }}
-          image="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1000&q=70"
-          alt="Developer writing code for a business system"
+          image={managementSystemBanner}
+          alt="CRAT banner showing a website evolving into a full management system"
         />
 
         <SpotRow
@@ -112,26 +116,24 @@ export default function TechSpotlights({ onShop }) {
             "App updates & support",
           ]}
           cta={{ label: "Build Your App", href: "#quote" }}
-          image="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=70"
-          alt="Person using a mobile business application"
+          image={mobileAppBanner}
+          alt="CRAT mobile app marketing banner with a smartphone app preview"
         />
 
         <SpotRow
           Icon={Wifi}
           eyebrow="LAN · WAN · Wi-Fi · Servers"
-          title="Networking & IT infrastructure done properly"
-          text="Site survey, clean cabling, configured routers and switches, secure Wi-Fi zones, and a maintenance plan — with a handover report you can keep."
+          title="IoT & Networking"
+          text="LAN/WAN setup, Wi-Fi, router and switch configuration, servers, troubleshooting and maintenance."
           points={[
-            "Network installation & LAN/WAN setup",
-            "Wi-Fi installation & coverage",
-            "Router & switch configuration",
-            "Network troubleshooting",
-            "Server setup & consultation",
-            "Security basics & maintenance",
+            "LAN / WAN / Wi-Fi",
+            "Router & switch config",
+            "Server setup",
+            "Support plans",
           ]}
           cta={{ label: "Request Networking Service", href: "#contact" }}
-          image="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=70"
-          alt="Network server room with cabling"
+          image={iotNetworkingPhoto}
+          alt="Participants working with digital agriculture tools at a CBG innovation workshop"
         />
 
         {/* Digital Services / Irembo Banner — CBG Pro rounded 40px editorial surface in CRAT Orange */}

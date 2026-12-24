@@ -39,20 +39,4 @@ export const VALUES = [
   { title: "Reliability", text: "Systems and networks you can depend on." },
 ];
 
-export const TESTIMONIALS = [
-  {
-    name: "School Head Teacher",
-    role: "Primary School, Rubavu",
-    text: "CRAT built our school management system and trained our staff. Fee tracking and reports are now simple and accurate.",
-  },
-  {
-    name: "Shop Owner",
-    role: "Retail Business",
-    text: "They installed our POS and Wi-Fi and set up everything clearly. When we call, they respond quickly and explain well.",
-  },
-  {
-    name: "Training Graduate",
-    role: "Web Development Program",
-    text: "The training was practical from day one. I built real projects and got an internship that started my career.",
-  },
-];
+export const TESTIMONIALS = [];
